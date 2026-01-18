@@ -1,65 +1,88 @@
+'use client';
+
 import Image from "next/image";
+import {
+  HeaderVariant,
+  FooterVariant,
+  ButtonVariant,
+  CardVariant
+} from 'styled-cahyo';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-white">
+      {/* HEADER */}
+      <HeaderVariant
+        variant="v2"
+        title="Aa Pukis Mini"
+        logoUrl="https://cdn-icons-png.flaticon.com/512/869/869636.png"
+      />
+
+      {/* HERO SECTION */}
+      <section className="flex flex-col items-center justify-center text-center py-24 px-6 gap-6">
+        <h1 className="text-4xl md:text-6xl font-bold max-w-2xl text-gray-900 leading-tight">
+          Aa Pukis Mini - Asli Cah Gombong
+        </h1>
+        <p className="text-lg text-gray-600 max-w-xl">
+          Nikmati kehangatan pukis lembut dengan aneka rasa pilihan.
+          Kami juga menerima pesanan.
+        </p>
+        <div className="flex gap-4 mt-4">
+          <ButtonVariant variant="v1" onClick={() => alert("Silakan hubungi kami via WhatsApp untuk pemesanan!")}>Pesan Sekarang</ButtonVariant>
+          <ButtonVariant variant="v2" onClick={() => document.getElementById('menu').scrollIntoView({ behavior: 'smooth' })}>Lihat Menu</ButtonVariant>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* FEATURED PRODUCTS */}
+      <section id="menu" className="py-16 px-6 max-w-7xl mx-auto">
+        <div className="flex justify-between items-end mb-10">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Aneka Rasa</h2>
+            <p className="text-gray-500">Pilihan rasa favorit pelanggan</p>
+          </div>
         </div>
-      </main>
-    </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 justify-items-center">
+          <CardVariant
+            variant="v2"
+            title="Pukis Keju"
+            desc="Gurihnya keju parut melimpah di atas pukis hangat yang lembut."
+            img="https://i.ibb.co.com/RpFTTJWZ/pukis-keju.jpg" alt="pukis keju" border="0"
+            badgeText="Favorit"
+          />
+          <CardVariant
+            variant="v2"
+            title="Pukis Coklat"
+            desc="Lumer di mulut dengan topping meises coklat pilihan."
+            img="https://i.ibb.co.com/cKPCxw40/pukis-coklat.jpg" alt="pukis coklat" border="0"
+            badgeText="Manis"
+          />
+          <CardVariant
+            variant="v2"
+            title="Pukis Kacang"
+            desc="Sensasi renyah kacang sangrai yang nikmat dan gurih."
+            img="https://i.ibb.co.com/B2cFqmTx/pukis-kacang.jpg" alt="pukis kacang" border="0"
+            badgeText="Klasik"
+          />
+          <CardVariant
+            variant="v2"
+            title="Pukis Pandan"
+            desc="Aroma pandan asli yang wangi menggugah selera."
+            img="https://i.ibb.co.com/TBcSFPbp/pukis-pandan.jpg" alt="pukis pandan" border="0"
+            badgeText="Wangi"
+          />
+        </div>
+      </section>
+
+
+
+      {/* FOOTER */}
+      <FooterVariant
+        variant="v2"
+        brandName="Aa Pukis Mini"
+        tagline="Asli Cah Gombong"
+        contactText="08xxxxxxxxxx"
+      />
+    </main>
   );
 }
